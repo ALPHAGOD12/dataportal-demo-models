@@ -1,0 +1,1 @@
+SELECT COUNT(*) FROM {{ ref('gold_churn_risk_prediction') }} WHERE churn_risk_score < 0 OR churn_risk_score > 100

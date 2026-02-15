@@ -1,0 +1,1 @@
+SELECT customer_id, event_date, COUNT(*) as cnt FROM {{ ref('int_customer_daily_events') }} GROUP BY customer_id, event_date HAVING COUNT(*) > 1

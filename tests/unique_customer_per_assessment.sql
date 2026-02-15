@@ -1,0 +1,1 @@
+SELECT customer_id, assessment_date, COUNT(*) as cnt FROM {{ ref('gold_churn_risk_prediction') }} GROUP BY customer_id, assessment_date HAVING COUNT(*) > 1

@@ -1,0 +1,1 @@
+SELECT COUNT(*) FROM {{ ref('int_customer_daily_events') }} WHERE event_date > CURRENT_DATE
