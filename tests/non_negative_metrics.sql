@@ -1,0 +1,1 @@
+SELECT * FROM {{ ref('gold_customer_subscription_health_v2') }} WHERE total_events_30d < 0 OR active_days_30d < 0 OR login_events_30d < 0 OR days_since_last_activity < 0

@@ -1,0 +1,1 @@
+SELECT * FROM {{ model }} WHERE subscription_status NOT IN ('active', 'inactive', 'pending', 'completed', 'failed')

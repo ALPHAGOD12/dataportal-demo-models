@@ -1,0 +1,1 @@
+SELECT * FROM {{ ref('gold_customer_subscription_health_v2') }} WHERE (churn_risk_category = 'healthy' AND health_score < 80) OR (churn_risk_category = 'moderate' AND (health_score < 60 OR health_score >= 80)) OR (churn_risk_category = 'at_risk' AND (health_score < 30 OR health_score >= 60)) OR (churn_risk_category = 'critical' AND health_score >= 30)

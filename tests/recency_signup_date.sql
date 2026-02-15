@@ -1,0 +1,1 @@
+SELECT COUNT(*) as cnt FROM {{ model }} WHERE signup_date >= DATEADD(day, -7, CURRENT_TIMESTAMP()) HAVING cnt = 0
