@@ -1,0 +1,1 @@
+SELECT * FROM {{ ref('gold_customer_subscription_health_v2') }} WHERE health_score < 0 OR health_score > 100

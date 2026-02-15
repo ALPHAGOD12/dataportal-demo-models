@@ -1,0 +1,1 @@
+SELECT customer_id, snapshot_date FROM {{ ref('gold_customer_subscription_health_v2') }} GROUP BY customer_id, snapshot_date HAVING COUNT(*) > 1

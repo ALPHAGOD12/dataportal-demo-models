@@ -1,0 +1,1 @@
+SELECT COUNT(*) as cnt FROM {{ model }} HAVING cnt = 0

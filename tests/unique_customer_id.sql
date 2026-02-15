@@ -1,0 +1,1 @@
+SELECT customer_id, COUNT(*) as cnt FROM {{ model }} GROUP BY customer_id HAVING cnt > 1

@@ -1,0 +1,1 @@
+SELECT * FROM {{ model }} WHERE plan_name IS NULL

@@ -1,0 +1,1 @@
+SELECT * FROM {{ model }} WHERE customer_id IS NULL
