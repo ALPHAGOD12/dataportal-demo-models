@@ -1,0 +1,1 @@
+SELECT customer_id, activity_date, COUNT(*) AS cnt FROM {{ ref('int_customer_daily_activity') }} GROUP BY customer_id, activity_date HAVING cnt > 1
