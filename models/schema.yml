@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: events
+        description: Raw event stream from the product
+      - name: accounts
+        description: Raw account data from CRM
+
+models:
+  - name: bronze_events
+    description: Raw events loaded from source
+    columns:
+      - name: event_id
+        description: Unique event identifier
+        tests: [unique, not_null]
+      - name: customer_id
+        description: Customer who triggered event
+
+  - name: bronze_account
+    description: Raw account data loaded from source
+    columns:
+      - name: account_id
+        description: Unique account identifier
+        tests: [unique, not_null]
+
+  - name: silver_customers
+    description: Cleaned and deduplicated customer records
+    columns:
+      - name: customer_id
+        description: Unique customer identifier
+        tests: [unique, not_null]
+      - name: segment
+        description: "Customer segment: enterprise, mid-market, smb"
+
+  - name: silver_subscriptions
+    description: Cleaned subscription records
+    columns:
+      - name: subscription_id
+        description: Unique subscription identifier
+        tests: [unique, not_null]
+
+  - name: silver_events
+    description: Cleaned and typed event records
+    columns:
+      - name: event_id
+        description: Unique event identifier
+        tests: [unique, not_null]
